@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>駕照別忘光！台灣交通標誌與考照大挑戰</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=cover2" />
+</head>
+<body>
+  <!-- ==================== 遊戲風格全螢幕封面 ==================== -->
+  <div id="gameCoverOverlay" class="game-cover-overlay" role="dialog" aria-modal="true" aria-label="駕照別忘光遊戲封面">
+    <!-- 封面左上角喇叭音效控制鈕（點擊可解鎖／切換音效並試按喇叭） -->
+    <button type="button" class="cover-sound-btn" id="coverSoundBtn" title="切換封面喇叭音效（點擊即開啟音效）">
+      🔊 點一下開啟喇叭音效
+    </button>
+
+    <!-- 獨立天空雲朵與微笑太陽（任何螢幕尺寸都完整顯示不被裁切） -->
+    <div class="cover-cloud-left anim-cloud-drift" aria-hidden="true">
+      <svg viewBox="0 0 210 105" width="185" height="92">
+        <path d="M48 92 C23 92 10 67 30 51 C34 21 76 13 96 33 C116 9 166 17 170 51 C194 55 198 92 166 92 Z"
+              fill="#FFFFFF" stroke="#111827" stroke-width="5" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div class="cover-cloud-right anim-cloud-drift-slow" aria-hidden="true">
+      <svg viewBox="0 0 190 95" width="165" height="82">
+        <path d="M40 82 C20 82 12 62 30 50 C36 26 72 22 86 40 C104 22 142 30 146 54 C164 60 160 82 138 82 Z"
+              fill="#FFFFFF" stroke="#111827" stroke-width="5" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div class="cover-sun-widget" aria-hidden="true">
+      <svg viewBox="0 0 140 140" width="114" height="114">
+        <g transform="translate(70, 70)">
+          <g class="anim-sun-spin">
+            <circle cx="0" cy="0" r="42" fill="#FED90F" stroke="#111827" stroke-width="4.5"/>
+            <line x1="0" y1="-60" x2="0" y2="-50" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="0" y1="50" x2="0" y2="60" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="-60" y1="0" x2="-50" y2="0" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="50" y1="0" x2="60" y2="0" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="-42" y1="-42" x2="-35" y2="-35" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="35" y1="35" x2="42" y2="42" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="42" y1="-42" x2="35" y2="-35" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="-35" y1="35" x2="-42" y2="42" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+          <circle cx="-12" cy="-5" r="4" fill="#111827"/>
+          <circle cx="12" cy="-5" r="4" fill="#111827"/>
+          <path d="M-10 8 Q0 18 10 8" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="-19" cy="4" r="5" fill="#FF7EB6" opacity="0.88"/>
+          <circle cx="19" cy="4" r="5" fill="#FF7EB6" opacity="0.88"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 全畫面春田鎮街道背景插畫（同向枕木紋斑馬線、人與小狗等紅綠燈、零碰撞三寶閃避動畫） -->
+    <svg viewBox="0 0 1200 720" preserveAspectRatio="xMidYMax slice" class="cover-bg-svg" aria-hidden="true">
+      <!-- 藍天背景 -->
+      <rect width="1200" height="720" fill="#7CC4FA" />
+
+      <!-- 街邊可愛建築 -->
+      <g stroke="#111827" stroke-width="5" stroke-linejoin="round">
+        <!-- 左側建築 -->
+        <rect x="40" y="330" width="130" height="190" rx="12" fill="#FF9ECE" />
+        <rect x="64" y="358" width="30" height="34" rx="6" fill="#FEF08A" />
+        <rect x="114" y="358" width="30" height="34" rx="6" fill="#BAE6FD" />
+        <rect x="64" y="412" width="30" height="34" rx="6" fill="#BAE6FD" />
+        <rect x="114" y="412" width="30" height="34" rx="6" fill="#FEF08A" />
+
+        <rect x="170" y="285" width="115" height="235" rx="12" fill="#FED90F" />
+        <rect x="194" y="315" width="26" height="30" rx="5" fill="#FFFFFF" />
+        <rect x="236" y="315" width="26" height="30" rx="5" fill="#FFFFFF" />
+        <rect x="194" y="368" width="26" height="30" rx="5" fill="#FFFFFF" />
+        <rect x="236" y="368" width="26" height="30" rx="5" fill="#FFFFFF" />
+
+        <!-- 右側甜甜圈屋頂招牌店 -->
+        <rect x="850" y="310" width="145" height="210" rx="14" fill="#6EE7B7" />
+        <rect x="876" y="345" width="34" height="34" rx="6" fill="#FEF08A" />
+        <rect x="932" y="345" width="34" height="34" rx="6" fill="#FFFFFF" />
+        <g transform="translate(922, 252)">
+          <g class="anim-donut-bob">
+            <circle cx="0" cy="0" r="48" fill="#FBBF24" />
+            <path d="M-40 -6 C-38 -35, 38 -35, 40 -6 C40 6, 33 8, 27 2 C21 -4, 15 10, 7 8 C0 6, -4 -2, -11 6 C-19 11, -26 0, -31 4 C-37 8, -40 4, -40 -6 Z" fill="#FF7EB6" />
+            <circle cx="0" cy="0" r="15" fill="#7CC4FA" />
+            <path d="M-25 -22 Q-13 -31 0 -29" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="-17" cy="-11" r="3.5" fill="#111827" stroke="none"/>
+            <circle cx="17" cy="-11" r="3.5" fill="#111827" stroke="none"/>
+          </g>
+        </g>
+
+        <rect x="995" y="360" width="130" height="160" rx="12" fill="#FDBA74" />
+        <rect x="1028" y="392" width="60" height="42" rx="6" fill="#FFFFFF" />
+      </g>
+
+      <!-- 綠草地與人行道 -->
+      <rect x="0" y="516" width="1200" height="22" fill="#4ADE80" stroke="#111827" stroke-width="5" />
+      <rect x="0" y="538" width="1200" height="30" fill="#E2E8F0" stroke="#111827" stroke-width="5" />
+
+      <!-- 柏油大馬路（y = 568 ~ 720） -->
+      <rect x="0" y="568" width="1200" height="152" fill="#334155" stroke="#111827" stroke-width="5" />
+
+      <!-- 雙黃實線（分隔對向車道：上方往左、下方靠右往右行駛，斑馬線區段留空） -->
+      <rect x="0" y="614" width="472" height="5.5" fill="#FED90F" stroke="#111827" stroke-width="1.6" />
+      <rect x="0" y="623" width="472" height="5.5" fill="#FED90F" stroke="#111827" stroke-width="1.6" />
+      <rect x="696" y="614" width="504" height="5.5" fill="#FED90F" stroke="#111827" stroke-width="1.6" />
+      <rect x="696" y="623" width="504" height="5.5" fill="#FED90F" stroke="#111827" stroke-width="1.6" />
+
+      <!-- 下方順向車道白色虛線（內側快車道 / 外側機慢車道） -->
+      <line x1="0" y1="674" x2="472" y2="674" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="28 22" opacity="0.88" />
+      <line x1="696" y1="674" x2="1200" y2="674" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="28 22" opacity="0.88" />
+
+      <!-- 停止線（右向車道在斑馬線左側，左向車道在斑馬線右側） -->
+      <rect x="484" y="633" width="12" height="82" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="2.5" />
+      <rect x="672" y="574" width="12" height="38" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="2.5" />
+
+      <!-- 台灣標準「枕木紋行人穿越道線（斑馬線）」：與車道行車方向同向的橫條紋 -->
+      <g fill="#FFFFFF" stroke="#111827" stroke-width="2.6">
+        <rect x="512" y="576" width="144" height="14" rx="3" />
+        <rect x="512" y="600" width="144" height="14" rx="3" />
+        <rect x="512" y="624" width="144" height="14" rx="3" />
+        <rect x="512" y="648" width="144" height="14" rx="3" />
+        <rect x="512" y="672" width="144" height="14" rx="3" />
+        <rect x="512" y="696" width="144" height="14" rx="3" />
+      </g>
+
+      <!-- 卡通三色紅綠燈（設於斑馬線旁人行道）＋ 行人小紅人附燈 -->
+      <g stroke="#111827" stroke-width="4.5">
+        <rect x="462" y="335" width="12" height="218" fill="#94A3B8" />
+        <rect x="439" y="294" width="58" height="136" rx="20" fill="#FED90F" />
+        <circle cx="468" cy="325" r="14" fill="#EF4444" class="hero-tl-red" />
+        <circle cx="468" cy="362" r="14" fill="#FACC15" class="hero-tl-yellow" />
+        <circle cx="468" cy="399" r="14" fill="#22C55E" class="hero-tl-green" />
+        <!-- 燈桿旁行人號誌小燈箱 -->
+        <rect x="474" y="454" width="24" height="34" rx="6" fill="#1E293B" stroke-width="3" />
+        <circle cx="486" cy="464" r="3.2" fill="#EF4444" stroke="none" />
+        <rect x="483" y="468" width="6" height="12" rx="2" fill="#EF4444" stroke="none" />
+      </g>
+
+      <!-- 斑馬線後方人行道：正在等紅綠燈過馬路的可愛路人與牽繩小柴犬 -->
+      <g transform="translate(534, 468)" stroke="#111827" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+        <!-- 可愛小人（微微呼吸等候動態） -->
+        <g class="anim-ped-wait">
+          <!-- 雙腳站在人行道上 -->
+          <rect x="14" y="72" width="10" height="20" rx="4" fill="#1D4ED8" />
+          <rect x="28" y="72" width="10" height="20" rx="4" fill="#1D4ED8" />
+          <ellipse cx="18" cy="93" rx="8" ry="4.5" fill="#FF5E3A" />
+          <ellipse cx="34" cy="93" rx="8" ry="4.5" fill="#FF5E3A" />
+          <!-- 身體帽T -->
+          <path d="M10 46 C10 38, 42 38, 42 46 L44 74 L8 74 Z" fill="#38BDF8" />
+          <!-- 可愛手部（右手牽狗繩） -->
+          <path d="M10 48 L4 64" stroke="#38BDF8" stroke-width="7" />
+          <path d="M10 48 L4 64" stroke="#111827" stroke-width="3" />
+          <path d="M42 48 L52 64" stroke="#38BDF8" stroke-width="7" />
+          <path d="M42 48 L52 64" stroke="#111827" stroke-width="3" />
+          <circle cx="53" cy="66" r="4.5" fill="#FED90F" />
+          <!-- 頭與棒球帽 -->
+          <circle cx="26" cy="24" r="16" fill="#FED90F" />
+          <path d="M10 19 C12 6, 40 6, 42 19 Z" fill="#FF7EB6" />
+          <path d="M36 17 L48 19 L46 23 L34 21 Z" fill="#FF7EB6" />
+          <!-- 眼睛與微笑 -->
+          <circle cx="21" cy="24" r="2.3" fill="#111827" stroke="none" />
+          <circle cx="32" cy="24" r="2.3" fill="#111827" stroke="none" />
+          <circle cx="17" cy="28" r="2.5" fill="#FF7EB6" stroke="none" opacity="0.8" />
+          <circle cx="35" cy="28" r="2.5" fill="#FF7EB6" stroke="none" opacity="0.8" />
+          <path d="M23 30 Q26 33 29 30" fill="none" stroke="#111827" stroke-width="2.2" />
+        </g>
+
+        <!-- 牽繩（連到小狗項圈） -->
+        <path d="M54 68 Q68 82 78 72" fill="none" stroke="#EF4444" stroke-width="2.8" />
+
+        <!-- 乖乖坐著等過馬路的可愛小狗（搖尾巴動畫） -->
+        <g transform="translate(72, 54)">
+          <!-- 搖擺的小尾巴 -->
+          <path d="M34 28 Q45 18 42 10" fill="none" stroke="#F59E0B" stroke-width="7" class="anim-tail-wag" />
+          <path d="M34 28 Q45 18 42 10" fill="none" stroke="#111827" stroke-width="2.8" class="anim-tail-wag" />
+          <!-- 狗身與小腳 -->
+          <ellipse cx="22" cy="30" rx="14" ry="11" fill="#FBBF24" />
+          <ellipse cx="20" cy="33" rx="8" ry="6" fill="#FEF3C7" stroke="none" />
+          <rect x="11" y="34" width="6.5" height="9" rx="3" fill="#FBBF24" />
+          <rect x="22" y="34" width="6.5" height="9" rx="3" fill="#FBBF24" />
+          <!-- 紅色項圈 -->
+          <path d="M8 22 Q16 26 24 22" fill="none" stroke="#EF4444" stroke-width="4.5" />
+          <!-- 狗頭與垂耳/立耳 -->
+          <polygon points="4,12 10,1 15,11" fill="#F59E0B" />
+          <polygon points="21,11 26,1 30,13" fill="#F59E0B" />
+          <circle cx="17" cy="16" r="11.5" fill="#FBBF24" />
+          <ellipse cx="17" cy="20" rx="7" ry="5" fill="#FEF3C7" stroke="none" />
+          <circle cx="13" cy="14" r="2" fill="#111827" stroke="none" />
+          <circle cx="21" cy="14" r="2" fill="#111827" stroke="none" />
+          <ellipse cx="17" cy="17.5" rx="2.5" ry="1.8" fill="#111827" stroke="none" />
+          <path d="M14.5 21 Q17 23.5 19.5 21" fill="none" stroke="#111827" stroke-width="2" />
+          <circle cx="10" cy="18" r="2.2" fill="#FF7EB6" stroke="none" opacity="0.8" />
+          <circle cx="24" cy="18" r="2.2" fill="#FF7EB6" stroke="none" opacity="0.8" />
+        </g>
+      </g>
+
+      <!-- 台灣當心行人警告標誌（斑馬線右側人行道） -->
+      <g stroke="#111827" stroke-width="4.5" stroke-linejoin="round">
+        <rect x="730" y="420" width="10" height="132" fill="#94A3B8" />
+        <polygon points="735,348 783,428 687,428" fill="#FFFFFF" stroke="#DC2626" stroke-width="8" />
+        <polygon points="735,343 788,431 682,431" fill="none" stroke="#111827" stroke-width="3.5" />
+        <circle cx="735" cy="388" r="6" fill="#111827" stroke="none" />
+        <path d="M735 395 L735 412 M724 402 L746 402 M735 412 L726 423 M735 412 L744 423" stroke="#111827" stroke-width="4.5" stroke-linecap="round" />
+      </g>
+
+      <!-- 1) 逆向開進右側內側車道的橘紅色轎車（無「逆向三寶」文字，面朝左邊行駛） -->
+      <g id="coverWrongCar" transform="translate(1320, 603) scale(1.05)">
+        <g stroke="#111827" stroke-width="3.2" stroke-linejoin="round">
+          <!-- 朝左閃爍頭燈光束 -->
+          <polygon points="8,31 -34,18 -34,43" fill="#FEF08A" stroke="none" opacity="0.48" class="blinker-flash"/>
+          <!-- 車身（水平翻轉朝左行駛） -->
+          <g transform="translate(120, 0) scale(-1, 1)">
+            <path d="M24 23 C28 6, 40 4, 62 4 C84 4, 94 6, 100 23 Z" fill="#FDE047" />
+            <rect x="42" y="9" width="20" height="12" rx="3" fill="#BAE6FD" stroke-width="2.2" />
+            <rect x="66" y="9" width="20" height="12" rx="3" fill="#BAE6FD" stroke-width="2.2" />
+            <!-- 慌張小駕駛 -->
+            <circle cx="75" cy="16" r="5.5" fill="#FDBA74" stroke-width="1.8" />
+            <rect x="8" y="20" width="110" height="29" rx="13" fill="#FF5E3A" />
+            <rect x="109" y="26" width="8" height="8" rx="3" fill="#FEF08A" stroke-width="2" class="blinker-flash" />
+            <rect x="8" y="27" width="6" height="9" rx="2" fill="#EF4444" stroke-width="1.8" />
+            <circle cx="32" cy="49" r="11" fill="#1E293B" />
+            <circle cx="32" cy="49" r="4.5" fill="#FFFFFF" stroke-width="1.8" />
+            <circle cx="94" cy="49" r="11" fill="#1E293B" />
+            <circle cx="94" cy="49" r="4.5" fill="#FFFFFF" stroke-width="1.8" />
+          </g>
+        </g>
+      </g>
+
+      <!-- 2) 粉紅可愛圓潤轎車（順向向右直行，遇到逆向車按喇叭「叭叭叭！」並安全閃避至空曠外側車道） -->
+      <g id="coverPinkCar" transform="translate(-220, 601) scale(1.08)">
+        <!-- 喇叭漫畫氣泡（按喇叭瞬間顯示） -->
+        <g id="coverHornBubble" class="horn-bubble" transform="translate(86, -30)">
+          <rect x="-46" y="-22" width="96" height="28" rx="14" fill="#FED90F" stroke="#111827" stroke-width="3"/>
+          <polygon points="-10,6 2,6 -12,16" fill="#FED90F" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/>
+          <line x1="-9" y1="6" x2="1" y2="6" stroke="#FED90F" stroke-width="3.2"/>
+          <text x="2" y="-3" text-anchor="middle" fill="#111827" stroke="none" font-size="13.5" font-weight="900">📢 叭叭叭！</text>
+        </g>
+
+        <g class="anim-vehicle-idle" stroke="#111827" stroke-width="3.2" stroke-linejoin="round">
+          <path d="M24 23 C28 6, 40 4, 62 4 C84 4, 94 6, 100 23 Z" fill="#FF9ECE" />
+          <rect x="42" y="9" width="20" height="12" rx="3" fill="#BAE6FD" stroke-width="2.2" />
+          <rect x="66" y="9" width="20" height="12" rx="3" fill="#BAE6FD" stroke-width="2.2" />
+          <circle cx="75" cy="16" r="5.5" fill="#FED90F" stroke-width="1.8" />
+          <rect x="8" y="20" width="110" height="29" rx="13" fill="#FF7EB6" />
+          <rect x="109" y="26" width="8" height="8" rx="3" fill="#FED90F" stroke-width="2" class="blinker-flash"/>
+          <circle cx="32" cy="49" r="11" fill="#1E293B" />
+          <circle cx="32" cy="49" r="4.5" fill="#FFFFFF" stroke-width="1.8" />
+          <circle cx="94" cy="49" r="11" fill="#1E293B" />
+          <circle cx="94" cy="49" r="4.5" fill="#FFFFFF" stroke-width="1.8" />
+        </g>
+      </g>
+
+      <!-- 3) 台灣黃色Q版街車檔車（外側順向車道提前安全通過，絕不與閃避中的轎車相撞） -->
+      <g id="coverMoto" transform="translate(-180, 642) scale(1.05)">
+        <g class="anim-moto-idle" stroke="#111827" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M52 48 L36 53 L10 43 L13 38 L37 47 L53 43 Z" fill="#94A3B8" />
+          <line x1="46" y1="47" x2="22" y2="54" stroke="#111827" stroke-width="5" />
+          <circle cx="22" cy="54" r="13" fill="#1E293B" />
+          <circle cx="22" cy="54" r="6.5" fill="#E2E8F0" stroke-width="2" />
+          <circle cx="22" cy="54" r="2.5" fill="#FED90F" stroke-width="1.6" />
+          <circle cx="88" cy="54" r="13" fill="#1E293B" />
+          <circle cx="88" cy="54" r="6.5" fill="#E2E8F0" stroke-width="2" />
+          <circle cx="88" cy="54" r="3" fill="#FED90F" stroke-width="1.6" />
+          <line x1="72" y1="22" x2="88" y2="54" stroke="#CBD5E1" stroke-width="5.5" />
+          <line x1="72" y1="22" x2="88" y2="54" stroke="#111827" stroke-width="2" />
+          <path d="M77 42 Q88 37 98 44" fill="none" stroke="#FED90F" stroke-width="4" />
+          <rect x="44" y="34" width="22" height="17" rx="4" fill="#CBD5E1" />
+          <line x1="47" y1="39" x2="63" y2="39" stroke-width="2" />
+          <line x1="47" y1="44" x2="63" y2="44" stroke-width="2" />
+          <path d="M13 27 L34 29 L32 36 L11 34 Z" fill="#FED90F" />
+          <path d="M26 28 Q38 32 48 28 L48 34 L26 34 Z" fill="#1E293B" />
+          <path d="M46 29 C48 18, 66 17, 73 25 L68 34 L47 34 Z" fill="#FED90F" />
+          <path d="M51 24 Q61 21 68 25" fill="none" stroke="#FFFFFF" stroke-width="2.2" />
+          <circle cx="78" cy="25" r="5.5" fill="#FEF08A" />
+          <path d="M68 21 L64 14 L59 13" fill="none" stroke="#111827" stroke-width="3" />
+          <path d="M38 27 L47 13 L57 16 L48 29 Z" fill="#FF5E3A" />
+          <path d="M51 16 L66 21" fill="none" stroke="#FED90F" stroke-width="4.5" />
+          <path d="M41 28 L52 36 L47 47" fill="none" stroke="#2563EB" stroke-width="5" />
+          <circle cx="53" cy="6" r="8.5" fill="#FF7EB6" />
+          <path d="M55 3 L61 4 L60 9 L54 8 Z" fill="#BAE6FD" stroke-width="2" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- 藍色天空區域：可愛搞怪跳跳錯落文字排版 + 進入網站按鈕 -->
+    <div class="cover-sky-header">
+      <h1 class="cover-slogan">
+        <span class="slogan-tilt-1">我不當三寶</span><span class="slogan-comma">，</span><br />
+        <span class="slogan-tilt-2">交通規則</span><span class="slogan-tilt-3">通通記心上！</span>
+      </h1>
+
+      <button type="button" class="btn btn-pink cover-enter-btn" id="enterSiteBtn" onclick="window.enterMainSite()">
+        🚀 進入網站
+      </button>
+    </div>
+  </div>
+
+  <!-- 封面切換內嵌腳本（確保點擊「進入網站」100% 立即生效） -->
+  <script>
+    window.enterMainSite = function () {
+      var cover = document.getElementById("gameCoverOverlay");
+      if (cover) {
+        cover.classList.add("is-hidden");
+      }
+      if (typeof window.playGameSfx === "function") {
+        window.playGameSfx("enter");
+      }
+      if (typeof window.navigateTo === "function") {
+        window.navigateTo("signs");
+      }
+    };
+    window.openGameCover = function () {
+      var cover = document.getElementById("gameCoverOverlay");
+      if (cover) {
+        cover.classList.remove("is-hidden");
+      }
+    };
+  </script>
+
+  <!-- 頂部可愛卡通導覽列 -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#cover" class="brand" id="openCoverBrandBtn" onclick="window.openGameCover(); return false;" title="回到遊戲封面">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 52 52" width="38" height="38">
+            <rect x="11" y="4" width="30" height="44" rx="11" fill="#1E293B" stroke="#111827" stroke-width="3"/>
+            <circle cx="26" cy="14" r="5" fill="#FF5A5F" stroke="#111827" stroke-width="1.8" class="nav-tl-red"/>
+            <circle cx="26" cy="26" r="5" fill="#FED90F" stroke="#111827" stroke-width="1.8" class="nav-tl-yellow"/>
+            <circle cx="26" cy="38" r="5" fill="#4ADE80" stroke="#111827" stroke-width="1.8" class="nav-tl-green"/>
+            <circle cx="24.5" cy="12.5" r="1.4" fill="#FFFFFF"/>
+            <circle cx="24.5" cy="24.5" r="1.4" fill="#FFFFFF"/>
+            <circle cx="24.5" cy="36.5" r="1.4" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">駕照別忘光！</span>
+          <span class="brand-subtitle">交通部115年正式題庫 × 標誌圖鑑</span>
+        </div>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="開啟主選單" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <button type="button" class="nav-btn active" data-page="signs">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,3 22,20 2,20"/><line x1="12" y1="9" x2="12" y2="14"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+          標誌圖鑑
+        </button>
+        <button type="button" class="nav-btn" data-page="markings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 20L8 4M20 20L16 4M12 6v3M12 13v3"/></svg>
+          道路標線
+        </button>
+        <button type="button" class="nav-btn" data-page="signals">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="7" y="2" width="10" height="20" rx="4"/><circle cx="12" cy="7" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="17" r="1.5" fill="currentColor"/></svg>
+          交通號誌
+        </button>
+        <button type="button" class="nav-btn" data-page="study">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          趣味讀題庫
+        </button>
+        <button type="button" class="nav-btn" data-page="game">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1.2" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1.2" fill="currentColor"/></svg>
+          互動闖關
+        </button>
+        <button type="button" class="nav-btn" data-page="records">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 4h12v6a6 6 0 0 1-12 0V4z"/><path d="M12 16v4M8 20h8"/></svg>
+          學習紀錄
+        </button>
+      </nav>
+
+      <!-- 超可愛Q版草莓糖霜甜甜圈積分膠囊 -->
+      <button type="button" class="nav-btn" id="soundToggleBtn" title="切換答對/答錯音效">🔊 音效開</button>
+      <div class="nav-score-pill" id="navScorePill" title="目前累積甜甜圈積分">
+        <svg viewBox="0 0 44 44" width="28" height="28" class="donut-spin-hover" aria-hidden="true">
+          <circle cx="22" cy="23" r="17" fill="#FBBF24" stroke="#111827" stroke-width="2.8"/>
+          <path d="M7 20 C7 10, 37 10, 37 20 C37 24, 34 25, 32 23 C30 21, 28 26, 25 25 C22 24, 21 21, 18 24 C15 26, 13 22, 11 23 C9 24, 7 23, 7 20 Z" fill="#FF7EB6" stroke="#111827" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="22" cy="22" r="5.5" fill="#FFFBEB" stroke="#111827" stroke-width="2.6"/>
+          <path d="M12 13 Q16 10 21 11" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="15" cy="17.5" r="1.5" fill="#111827"/>
+          <circle cx="29" cy="17.5" r="1.5" fill="#111827"/>
+          <path d="M20.5 18.5 Q22 20 23.5 18.5" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="11" y="14" width="3.5" height="1.6" rx="0.8" transform="rotate(-25 11 14)" fill="#38BDF8"/>
+          <rect x="26" y="12" width="3.5" height="1.6" rx="0.8" transform="rotate(20 26 12)" fill="#FED90F"/>
+          <rect x="31" y="15" width="3.5" height="1.6" rx="0.8" transform="rotate(-15 31 15)" fill="#4ADE80"/>
+        </svg>
+        <span id="navScore">0</span> 分
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- ==================== 2. 交通標誌圖鑑 ==================== -->
+    <section id="page-signs" class="page-section active">
+      <div class="container">
+        <div class="page-header-banner">
+          <div>
+            <h1>🚸 台灣交通標誌圖鑑</h1>
+            <p>依交通部《道路交通標誌標線號誌設置規則》分類：警告、禁制、指示、輔助標誌</p>
+          </div>
+          <div class="banner-stat">目前收錄 <strong id="totalSignsBadge">0</strong> 面標準標誌</div>
+        </div>
+
+        <div class="card filter-toolbar">
+          <div class="category-pills" id="signCategoryPills">
+            <button type="button" class="pill-btn active" data-cat="all">全部標誌</button>
+            <button type="button" class="pill-btn" data-cat="warning">🔺 警告標誌</button>
+            <button type="button" class="pill-btn" data-cat="prohibit">🛑 禁制標誌</button>
+            <button type="button" class="pill-btn" data-cat="guide">🟦 指示標誌</button>
+            <button type="button" class="pill-btn" data-cat="auxiliary">📋 輔助標誌</button>
+          </div>
+          <div class="search-box">
+            <input type="search" id="signSearchInput" class="search-input" placeholder="🔍 輸入標誌名稱或關鍵字（如：停車、左轉、速限、施工）..." />
+          </div>
+        </div>
+
+        <div class="shape-guide-bar" id="shapeGuideBar">
+          <span><strong>💡 形狀辨識口訣：</strong></span>
+          <span>🔺 紅邊正三角形＝<strong>警告</strong>（提醒注意危險）</span>
+          <span>🛑 圓形 / 八角形 / 倒三角＝<strong>禁制</strong>（禁止、限制或遵行）</span>
+          <span>🟦 方形藍底 / 綠底＝<strong>指示</strong>（路線、方向與設施指引）</span>
+          <span>⬜ 白底黑字附牌＝<strong>輔助</strong>（補充說明主標誌條件）</span>
+        </div>
+
+        <div class="signs-catalog-grid" id="signsCatalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 道路標線圖鑑 ==================== -->
+    <section id="page-markings" class="page-section">
+      <div class="container">
+        <div class="page-header-banner">
+          <div>
+            <h1>🛣️ 台灣道路標線圖鑑</h1>
+            <p>看懂地面上的白線與黃線！了解實線、虛線、停止線、行人穿越道與車道指向線規定</p>
+          </div>
+          <div class="banner-stat">收錄 <strong id="totalMarkingsBadge">0</strong> 種常見標線</div>
+        </div>
+
+        <div class="filter-toolbar card">
+          <div class="category-pills" id="markingFilterPills">
+            <button type="button" class="pill-btn active" data-mcat="all">全部道路標線</button>
+            <button type="button" class="pill-btn" data-mcat="longitudinal">黃線與白線（縱向標線）</button>
+            <button type="button" class="pill-btn" data-mcat="transverse">停止線與行人穿越道（橫向標線）</button>
+            <button type="button" class="pill-btn" data-mcat="special">指向線與禁止停車標線</button>
+          </div>
+        </div>
+
+        <div class="markings-grid" id="markingsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 交通號誌教學（左轉燈專區 + 左彎待轉區專區） ==================== -->
+    <section id="page-signals" class="page-section">
+      <div class="container">
+        <div class="page-header-banner">
+          <div>
+            <h1>🚦 台灣交通號誌教學</h1>
+            <p>分區圖解「基本行車號誌」、「左轉燈號誌判斷」與「左彎待轉區停等規則」</p>
+          </div>
+          <div class="banner-stat">互動模擬燈號演示</div>
+        </div>
+
+        <div class="card signal-simulator-card mb-24">
+          <div class="sim-left">
+            <span class="hero-badge">💡 基本號誌互動演示</span>
+            <h2 id="simSignalName">圓形綠燈</h2>
+            <p id="simSignalRule" class="sim-rule-text">表示准許車輛直行或左、右轉彎。但轉彎車輛應讓直行車及行人優先通行。</p>
+            <div class="sim-law-note" id="simSignalLaw">法規依據：《道路交通標誌標線號誌設置規則》第 206 條</div>
+
+            <div class="sim-btn-group" id="simButtonGroup">
+              <button type="button" class="btn btn-sm btn-yellow" data-sim="green">🟢 圓形綠燈</button>
+              <button type="button" class="btn btn-sm btn-blue" data-sim="yellow">🟡 圓形黃燈</button>
+              <button type="button" class="btn btn-sm btn-blue" data-sim="red">🔴 圓形紅燈</button>
+              <button type="button" class="btn btn-sm btn-blue" data-sim="arrow_left">⬅️ 左轉箭頭綠燈</button>
+              <button type="button" class="btn btn-sm btn-blue" data-sim="flash_red">🚨 閃光紅燈</button>
+              <button type="button" class="btn btn-sm btn-blue" data-sim="flash_yellow">⚠️ 閃光黃燈</button>
+            </div>
+          </div>
+
+          <div class="sim-right" id="simVisualStage"></div>
+        </div>
+
+        <!-- 獨立教學專區一：左轉燈號誌怎麼看？ -->
+        <div class="card left-turn-guide-card mb-24" id="ltSignalSection">
+          <div class="strip-head">
+            <div>
+              <span class="hero-badge badge-pink-tag" style="margin-bottom:8px;">🚦 教學專區一｜左轉燈號誌判斷</span>
+              <h2>⬅️ 左轉燈號誌怎麼看？什麼時候才能左轉？</h2>
+              <p class="muted-text">點選不同燈號組合，觀察路口可愛粉紅小車與對向藍車的通行路權：</p>
+            </div>
+          </div>
+
+          <div class="lt-sim-layout">
+            <div class="lt-visual-stage" id="ltSignalVisualStage"></div>
+            <div class="lt-controls-side">
+              <div class="lt-btn-tabs" id="ltSignalBtns">
+                <button type="button" class="btn btn-sm btn-yellow" data-ltsig="arrow_left_go">1️⃣ 「左轉箭頭綠燈 ⬅️」亮起（受保護左轉）</button>
+                <button type="button" class="btn btn-sm btn-blue" data-ltsig="straight_only_stop">2️⃣ 僅亮「直行／右轉箭頭 ⬆️➡️」（左轉燈未亮）</button>
+                <button type="button" class="btn btn-sm btn-blue" data-ltsig="circle_green_yield">3️⃣ 亮「圓形綠燈 🟢」（禮讓對向車即可左轉）</button>
+                <button type="button" class="btn btn-sm btn-blue" data-ltsig="red_stop_all">4️⃣ 亮「紅燈 🔴」（禁止左轉與通行）</button>
+              </div>
+              <div class="lt-explain-box" id="ltSignalExplainBox"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 獨立教學專區二：左彎待轉區（延伸線）怎麼停？ -->
+        <div class="card left-turn-guide-card mb-24" id="ltWaitingSection">
+          <div class="strip-head">
+            <div>
+              <span class="hero-badge" style="margin-bottom:8px;">🛣️ 教學專區二｜左彎待轉區（延伸線）</span>
+              <h2>📍 左彎待轉區（延伸線）要停在第一道停止線，還是往前停？</h2>
+              <p class="muted-text">看清楚地上有沒有畫「左彎待轉區虛線框」，決定直行綠燈時能不能往前移動：</p>
+            </div>
+          </div>
+
+          <div class="lt-sim-layout">
+            <div class="lt-visual-stage" id="ltBoxVisualStage"></div>
+            <div class="lt-controls-side">
+              <div class="lt-btn-tabs" id="ltBoxBtns">
+                <button type="button" class="btn btn-sm btn-yellow" data-ltbox="has_box_advance">1️⃣ 直行箭頭亮起＋地面【有】左彎待轉區</button>
+                <button type="button" class="btn btn-sm btn-blue" data-ltbox="no_box_hold">2️⃣ 直行箭頭亮起＋地面【無】左彎待轉區</button>
+                <button type="button" class="btn btn-sm btn-blue" data-ltbox="box_arrow_go">3️⃣ 左轉箭頭綠燈亮起：清空待轉區完成左轉</button>
+                <button type="button" class="btn btn-sm btn-blue" data-ltbox="box_red_empty">4️⃣ 紅燈亮起：待轉區必須淨空、停第一道停止線</button>
+              </div>
+              <div class="lt-explain-box" id="ltBoxExplainBox"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title-box">
+          <h2>📖 常見交通號誌圖解一覽</h2>
+          <p>特別留意「圓形綠燈」與「箭頭綠燈」的差別，避免在多時相路口誤闖轉彎！</p>
+        </div>
+        <div class="signals-grid" id="signalsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 趣味讀題庫（3D翻牌＋遮答案自測＋必考口訣） ==================== -->
+    <section id="page-study" class="page-section">
+      <div class="container">
+        <div class="page-header-banner">
+          <div>
+            <h1>📚 趣味讀題庫｜翻牌記憶 × 考照口訣</h1>
+            <p>完整收錄交通部 115 年機車題庫、汽車題庫與危險感知試題，用抽卡與口訣輕鬆刷完！</p>
+          </div>
+          <div class="banner-stat">已記熟 <strong id="studyMasteredBadge">0</strong> / <strong id="studyTotalBadge">0</strong> 題</div>
+        </div>
+
+        <!-- 頂部控制列：車種選擇 ＋ 讀題方式切換 -->
+        <div class="card mb-20">
+          <div class="study-top-controls">
+            <div class="category-pills" id="studyVehiclePills">
+              <button type="button" class="pill-btn active" data-sveh="scooter">🛵 機車題庫（<span id="studyScooterCount">0</span> 題）</button>
+              <button type="button" class="pill-btn" data-sveh="car">🚗 汽車題庫（<span id="studyCarCount">0</span> 題）</button>
+              <button type="button" class="pill-btn" data-sveh="starred">⭐ 必考收藏夾（<span id="studyStarredCount">0</span> 題）</button>
+            </div>
+
+            <div class="category-pills" id="studyViewModePills">
+              <button type="button" class="pill-btn active" data-smode="flashcard">🃏 3D 翻牌記憶卡</button>
+              <button type="button" class="pill-btn" data-smode="list">📖 速讀刷題清單</button>
+              <button type="button" class="pill-btn" data-smode="mnemonics">💡 考照必背口訣</button>
+            </div>
+          </div>
+
+          <!-- 主題與搜尋篩選列 -->
+          <div class="game-sub-filters" id="studyFilterBar">
+            <div class="sub-filter-group">
+              <label for="studyTopicSelect">主題篩選：</label>
+              <select id="studyTopicSelect" class="form-select">
+                <option value="all">🌐 全部官方題目</option>
+                <option value="signs">🚸 標誌、標線與號誌</option>
+                <option value="rules">⚖️ 交通法規與主動停讓</option>
+                <option value="hazard">⚠️ 危險感知與安全駕駛</option>
+                <option value="numbers">🔢 數字題（速限／距離／罰鍰／年齡）</option>
+              </select>
+            </div>
+            <div class="search-box">
+              <input type="search" id="studySearchInput" class="search-input" placeholder="🔍 搜尋題庫關鍵字（如：酒駕、安全距離、兩段、隔熱紙、3公尺）..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- 視圖 A：3D 翻牌記憶卡 -->
+        <div id="studyFlashcardView">
+          <div class="flashcard-stage">
+            <div class="flashcard-meta-bar">
+              <span class="hud-mode-tag" id="fcIndexBadge">第 1 / 100 題</span>
+              <span class="q-source-chip" style="margin-bottom:0;" id="fcSourceBadge">機車筆試 #1</span>
+              <button type="button" class="btn btn-sm btn-blue" id="fcRandomBtn">🎲 隨機抽一題</button>
+            </div>
+
+            <div class="flashcard-3d-wrapper" id="flashcardBox" role="button" tabindex="0" aria-label="點擊翻轉題目卡片">
+              <div class="flashcard-inner" id="flashcardInner">
+                <!-- 卡片正面：題目 -->
+                <div class="flashcard-face flashcard-front">
+                  <span class="fc-hint-pill">👀 先在心裡想答案，點擊卡片翻面揭曉正解！</span>
+                  <div id="fcFrontSvg" class="fc-svg-slot hidden"></div>
+                  <h2 id="fcQuestionText" class="fc-q-title">載入題目中...</h2>
+                  <div id="fcOptionsPreview" class="fc-options-preview"></div>
+                  <span class="fc-tap-tip">👆 點擊卡片任意處翻牌（或按空白鍵）</span>
+                </div>
+
+                <!-- 卡片背面：標準答案與口訣解析 -->
+                <div class="flashcard-face flashcard-back">
+                  <span class="fc-hint-pill bg-green-pop">✅ 交通部標準答案</span>
+                  <div id="fcAnswerTitle" class="fc-ans-box">(1) 正確答案</div>
+                  <div id="fcTipText" class="fc-tip-box">💡 速記重點提示</div>
+                  <span class="fc-tap-tip">👆 再次點擊翻回題目正面</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 翻牌操作按鈕列 -->
+            <div class="flashcard-actions">
+              <button type="button" class="btn btn-blue" id="fcPrevBtn">← 上一題</button>
+              <button type="button" class="btn btn-yellow" id="fcFlipBtn">🔄 翻牌看答案</button>
+              <button type="button" class="btn btn-pink" id="fcStarBtn">⭐ 加入必考收藏</button>
+              <button type="button" class="btn btn-green-solid" id="fcMasterBtn">✅ 我記熟了！(+5分)</button>
+              <button type="button" class="btn btn-blue" id="fcNextBtn">下一題 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 視圖 B：速讀刷題清單（含遮答案自測開關） -->
+        <div id="studyListView" class="hidden">
+          <div class="card mb-16 list-toolbar-row">
+            <div>
+              <strong>符合條件共 <span id="listMatchCount">0</span> 題</strong>
+              <span class="muted-text" style="margin-left:8px;">（每頁顯示 20 題，可開啟遮答案模式自我測驗）</span>
+            </div>
+            <button type="button" class="btn btn-sm btn-yellow" id="toggleBlindModeBtn">🙈 遮住答案自我測驗：關閉</button>
+          </div>
+
+          <div id="studyCardsContainer" class="study-list-stack"></div>
+
+          <div class="pagination-bar">
+            <button type="button" class="btn btn-sm btn-blue" id="listPrevPageBtn">← 上一頁</button>
+            <span class="hud-progress" id="listPageIndicator">第 1 / 1 頁</span>
+            <button type="button" class="btn btn-sm btn-blue" id="listNextPageBtn">下一頁 →</button>
+          </div>
+        </div>
+
+        <!-- 視圖 C：考照必背數字口訣懶人包 -->
+        <div id="studyMnemonicsView" class="hidden">
+          <div class="mnemonics-grid" id="mnemonicsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 互動闖關遊戲（關卡地圖 ＋ 四大模式） ==================== -->
+    <section id="page-game" class="page-section">
+      <div class="container">
+        <div class="page-header-banner">
+          <div>
+            <h1>🎮 交通部正式題庫互動闖關</h1>
+            <p>區分「機車題庫」與「汽車題庫」，挑戰主題關卡地圖與模擬筆試！</p>
+          </div>
+          <div class="banner-stat">🍩 累積積分：<strong id="gameBannerScore">0</strong> 分</div>
+        </div>
+
+        <div id="gameMenuArea">
+          <!-- 第一步：選擇考照車種 -->
+          <div class="card mb-20">
+            <h2 class="mb-12">步驟 1：選擇考照題庫類別</h2>
+            <div class="vehicle-selector-grid" id="vehicleSelectorGrid">
+              <button type="button" class="vehicle-card-btn active" data-vehicle="scooter">
+                <div class="vehicle-card-svg">
+                  <svg viewBox="0 0 110 75" width="96" height="66" class="anim-moto-idle">
+                    <g stroke="#111827" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+                      <path d="M52 48 L36 53 L10 43 L13 38 L37 47 L53 43 Z" fill="#94A3B8"/>
+                      <circle cx="22" cy="54" r="13" fill="#1E293B"/>
+                      <circle cx="22" cy="54" r="6" fill="#E2E8F0" stroke-width="2"/>
+                      <circle cx="88" cy="54" r="13" fill="#1E293B"/>
+                      <circle cx="88" cy="54" r="6" fill="#E2E8F0" stroke-width="2"/>
+                      <line x1="72" y1="22" x2="88" y2="54" stroke="#CBD5E1" stroke-width="5"/>
+                      <rect x="44" y="34" width="22" height="17" rx="4" fill="#CBD5E1"/>
+                      <path d="M13 27 L34 29 L32 36 L11 34 Z" fill="#FED90F"/>
+                      <path d="M26 28 Q38 32 48 28 L48 34 L26 34 Z" fill="#1E293B"/>
+                      <path d="M46 29 C48 18, 66 17, 73 25 L68 34 L47 34 Z" fill="#FED90F"/>
+                      <circle cx="78" cy="25" r="5.5" fill="#FEF08A"/>
+                      <circle cx="53" cy="8" r="8" fill="#FF7EB6"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="vehicle-card-info">
+                  <span class="vehicle-pill-tag tag-yellow">🛵 機車題庫</span>
+                  <h3>機車駕照正式題庫</h3>
+                  <p>完整收錄交通部 115 年機車筆試與危險感知官方題庫（共 <strong id="scooterBankCount">0</strong> 題）</p>
+                </div>
+              </button>
+
+              <button type="button" class="vehicle-card-btn" data-vehicle="car">
+                <div class="vehicle-card-svg">
+                  <svg viewBox="0 0 120 75" width="104" height="66" class="anim-vehicle-idle">
+                    <g stroke="#111827" stroke-width="3" stroke-linejoin="round">
+                      <path d="M24 30 C28 14, 40 12, 62 12 C84 12, 94 14, 98 30 Z" fill="#FF9ECE"/>
+                      <rect x="42" y="16" width="18" height="12" rx="3" fill="#BAE6FD" stroke-width="2.2"/>
+                      <rect x="64" y="16" width="18" height="12" rx="3" fill="#BAE6FD" stroke-width="2.2"/>
+                      <circle cx="73" cy="23" r="4.5" fill="#FED90F" stroke-width="1.8"/>
+                      <rect x="8" y="28" width="104" height="26" rx="12" fill="#FF7EB6"/>
+                      <rect x="104" y="34" width="8" height="8" rx="3" fill="#FED90F" stroke-width="2"/>
+                      <circle cx="32" cy="54" r="11" fill="#1E293B"/>
+                      <circle cx="32" cy="54" r="4.5" fill="#FFFFFF" stroke-width="2"/>
+                      <circle cx="88" cy="54" r="11" fill="#1E293B"/>
+                      <circle cx="88" cy="54" r="4.5" fill="#FFFFFF" stroke-width="2"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="vehicle-card-info">
+                  <span class="vehicle-pill-tag tag-pink">🚗 汽車題庫</span>
+                  <h3>汽車駕照正式題庫</h3>
+                  <p>完整收錄交通部 115 年新版汽車筆試與危險感知官方題庫（共 <strong id="carBankCount">0</strong> 題）</p>
+                </div>
+              </button>
+            </div>
+
+            <div class="game-sub-filters">
+              <div class="sub-filter-group">
+                <label for="gameTopicSelect">自由練習主題：</label>
+                <select id="gameTopicSelect" class="form-select">
+                  <option value="all">🌐 全部官方考題混合</option>
+                  <option value="signs">🚸 標誌、標線與號誌識別</option>
+                  <option value="rules">⚖️ 交通法規與主動停讓文化</option>
+                  <option value="hazard">⚠️ 危險感知與道路情境題</option>
+                </select>
+              </div>
+              <div class="sub-filter-group">
+                <label for="gameQuestionCountSelect">自由練習題數：</label>
+                <select id="gameQuestionCountSelect" class="form-select">
+                  <option value="10" selected>10 題（標準練習）</option>
+                  <option value="20">20 題（完整模擬考）</option>
+                  <option value="40">40 題（考前大集訓）</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 主題關卡大冒險地圖 -->
+          <div class="card mb-24 adventure-map-card">
+            <div class="strip-head">
+              <div>
+                <span class="hero-badge badge-pink-tag" style="margin-bottom:6px;">🗺️ 駕照大冒險｜主題關卡挑戰</span>
+                <h2>一關一關破台拿三星！把題庫變好玩</h2>
+                <p class="muted-text">依目前選擇的「機車題庫」或「汽車題庫」自動派題，正確率達 85% 即可獲得 ⭐⭐⭐ 三星評價！</p>
+              </div>
+            </div>
+            <div class="adventure-stages-grid" id="adventureStagesGrid"></div>
+          </div>
+
+          <!-- 第二步：選擇四大自由闖關玩法 -->
+          <h2 class="mb-12">步驟 2：選擇自由闖關模式</h2>
+          <div class="modes-grid">
+            <div class="card mode-card">
+              <div class="mode-badge">模式 A｜正式筆試</div>
+              <div class="mode-icon-svg">
+                <svg viewBox="0 0 48 48" width="44" height="44">
+                  <rect x="8" y="4" width="32" height="40" rx="8" fill="#FED90F" stroke="#111827" stroke-width="3"/>
+                  <line x1="15" y1="15" x2="33" y2="15" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="15" y1="24" x2="33" y2="24" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M16 34l4 4 10-9" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>交通部筆試模擬</h3>
+              <p>原汁原味呈現交通部官方三選一考題與標準答案，答題後立即顯示速記解析。（每題 +15 分）</p>
+              <button type="button" class="btn btn-blue btn-block" data-mode="official_exam">開始筆試模擬 →</button>
+            </div>
+
+            <div class="card mode-card">
+              <div class="mode-badge">模式 B｜逆向配對</div>
+              <div class="mode-icon-svg">
+                <svg viewBox="0 0 48 48" width="44" height="44">
+                  <circle cx="24" cy="24" r="19" fill="#FFFFFF" stroke="#EF4444" stroke-width="4"/>
+                  <circle cx="24" cy="24" r="11" fill="#FFFFFF" stroke="#EF4444" stroke-width="4"/>
+                  <circle cx="24" cy="24" r="4" fill="#111827"/>
+                </svg>
+              </div>
+              <h3>看意思找圖示</h3>
+              <p>給出交通標誌或標線規則說明，從四張官方標準圖片中點選出唯一正確的圖示。（每題 +15 分）</p>
+              <button type="button" class="btn btn-blue btn-block" data-mode="meaning_to_pic">開始看圖配對 →</button>
+            </div>
+
+            <div class="card mode-card">
+              <div class="mode-badge">模式 C｜觀念除錯</div>
+              <div class="mode-icon-svg">
+                <svg viewBox="0 0 48 48" width="44" height="44">
+                  <circle cx="16" cy="24" r="11" fill="#4ADE80" stroke="#111827" stroke-width="3"/>
+                  <path d="M11 24l3 3 7-7" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="33" cy="24" r="11" fill="#EF4444" stroke="#111827" stroke-width="3"/>
+                  <path d="M29 20l8 8M37 20l-8 8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>真假辨識挑戰</h3>
+              <p>顯示標誌／標線圖片與一段交通規則敘述，判斷兩者是否相符，破除考照陷阱！（每題 +15 分）</p>
+              <button type="button" class="btn btn-blue btn-block" data-mode="true_false">開始真假辨識 →</button>
+            </div>
+
+            <div class="card mode-card mode-timed">
+              <div class="mode-badge badge-gold">模式 D｜極限衝刺</div>
+              <div class="mode-icon-svg">
+                <svg viewBox="0 0 48 48" width="44" height="44">
+                  <circle cx="24" cy="26" r="17" fill="#FED90F" stroke="#111827" stroke-width="3"/>
+                  <rect x="20" y="4" width="8" height="5" rx="2" fill="#FF7EB6" stroke="#111827" stroke-width="2.5"/>
+                  <path d="M24 16v10l7 5" fill="none" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>60 秒限時挑戰</h3>
+              <p>在 60 秒內連續答題衝高分！連對 3 題以上觸發連擊獎勵加分！</p>
+              <button type="button" class="btn btn-yellow btn-block" data-mode="timed">立即開始 60 秒挑戰 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 遊戲作答進行中舞台 -->
+        <div id="gamePlayArea" class="card game-stage-card hidden">
+          <div class="game-top-hud">
+            <div class="hud-left">
+              <span class="hud-vehicle-badge" id="hudVehicleLabel">🛵 機車題庫</span>
+              <span class="hud-mode-tag" id="hudModeLabel">模式 A：交通部筆試模擬</span>
+              <span class="hud-progress" id="hudProgressText">第 1 / 10 題</span>
+            </div>
+            <div class="hud-right">
+              <span class="hud-timer hidden" id="hudTimerBox">⏱️ 剩餘 <strong id="hudTimeLeft">60</strong> 秒</span>
+              <span class="hud-score">本局得分：<strong id="hudSessionScore">0</strong></span>
+              <button type="button" class="btn btn-sm btn-blue" id="quitGameBtn">離開本局</button>
+            </div>
+          </div>
+
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="gameProgressBar" style="width: 10%"></div>
+          </div>
+
+          <div id="questionRenderArea" class="question-render-area"></div>
+
+          <div id="answerFeedbackArea" class="answer-feedback-area hidden">
+            <div class="fb-title-row">
+              <span id="fbResultHeadline" class="fb-headline">✅ 答對了！</span>
+              <span id="fbPointDelta" class="fb-points">+15 分</span>
+            </div>
+            <p id="fbExplanationText" class="fb-explanation"></p>
+            <div id="fbLawCitation" class="fb-law"></div>
+            <div class="fb-actions">
+              <button type="button" class="btn btn-yellow" id="nextGameQuestionBtn">下一題 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 遊戲結算畫面 -->
+        <div id="gameSummaryArea" class="card game-summary-card hidden">
+          <div class="summary-trophy" id="summaryEmoji">🏆</div>
+          <h2 id="summaryTitle">挑戰完成！</h2>
+          <p class="muted-text" id="summarySubtitle">本局成績已自動寫入你的學習紀錄</p>
+
+          <div class="summary-stats-grid">
+            <div class="sum-box stat-green">
+              <span class="stat-label">答對題數</span>
+              <span class="stat-val" id="sumCorrect">0 / 10</span>
+            </div>
+            <div class="sum-box stat-blue">
+              <span class="stat-label">本局正確率</span>
+              <span class="stat-val" id="sumAccuracy">0%</span>
+            </div>
+            <div class="sum-box stat-yellow">
+              <span class="stat-label">獲得積分</span>
+              <span class="stat-val" id="sumPoints">+0 分</span>
+            </div>
+          </div>
+
+          <div class="summary-buttons">
+            <button type="button" class="btn btn-yellow" id="playAgainBtn">🔄 再玩一次同模式</button>
+            <button type="button" class="btn btn-pink hidden" id="practiceWrongNowBtn">📝 立即重練本局錯題</button>
+            <button type="button" class="btn btn-blue" id="backToModesBtn">🎮 切換題庫或其他玩法</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. 學習紀錄與錯題本 ==================== -->
+    <section id="page-records" class="page-section">
+      <div class="container">
+        <div class="page-header-banner">
+          <div>
+            <h1>🏆 學習紀錄與錯題複習本</h1>
+            <p>追蹤你的答題正確率、解鎖成就徽章，並一鍵重練答錯的官方試題</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-yellow" id="startWrongPracticeBtn">📝 重新練習全部錯題</button>
+            <button type="button" class="btn btn-danger" id="resetAllBtn">🔄 重置全部紀錄</button>
+          </div>
+        </div>
+
+        <div class="stats-four mb-24">
+          <div class="card stat-item stat-yellow">
+            <span class="stat-label">🍩 累積總積分</span>
+            <span class="stat-val" id="recScore">0 分</span>
+          </div>
+          <div class="card stat-item stat-blue">
+            <span class="stat-label">🧠 已記熟題庫數量</span>
+            <span class="stat-val" id="recMastered">0 題</span>
+          </div>
+          <div class="card stat-item stat-green">
+            <span class="stat-label">✅ 累計答題正確率</span>
+            <span class="stat-val" id="recAccuracy">0%</span>
+          </div>
+          <div class="card stat-item stat-pink">
+            <span class="stat-label">📌 待複習錯題數量</span>
+            <span class="stat-val" id="recWrongCount">0 題</span>
+          </div>
+        </div>
+
+        <div class="card mb-24">
+          <h2>🏅 交通安全成就徽章</h2>
+          <p class="muted-text mb-16">完成學習與闖關挑戰即可點亮專屬榮譽徽章：</p>
+          <div class="badges-wall" id="badgesWall"></div>
+        </div>
+
+        <div class="card">
+          <div class="strip-head">
+            <div>
+              <h2>❌ 答錯題目紀錄（錯題本）</h2>
+              <p class="muted-text">系統自動記錄你曾經答錯的機車或汽車官方試題；在錯題練習中答對後會自動移出清單！</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-danger" id="clearWrongListBtn">清空錯題本</button>
+          </div>
+          <div id="wrongQuestionsContainer" class="wrong-list-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 標誌詳情檢視彈窗 -->
+  <div class="modal-overlay" id="detailModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalItemTitle">
+      <button type="button" class="modal-close-btn" id="closeDetailModal" aria-label="關閉詳情視窗">✕</button>
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- 頁尾 -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>《駕照別忘光！》</strong>｜台灣交通標誌圖鑑與汽機車考照練習平台</p>
+      <p class="footer-sub">
+        題庫與法規依據：交通部公路局 115 年最新公告《汽機車駕照筆試題庫》、《危險感知影片題庫》及《道路交通標誌標線號誌設置規則》。
+      </p>
+    </div>
+  </footer>
+
+  <div id="celebrationLayer" class="celebration-layer" aria-hidden="true"></div>
+  <div class="toast-box" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script src="./script.js?v=cover2"></script>
+</body>
+</html>
